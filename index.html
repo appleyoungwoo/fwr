@@ -1,35 +1,29 @@
-<!--
-THESIS: Each quarter is a mission-control briefing, not a generic admin dashboard; one consequential decision moves the company and its sector stocks.
-OWN-WORLD: Inherit the flight game's dark-navy, cyan, and yellow instrument language, with crisp rules, compact readouts, and a live company trajectory.
-STORY: Set a fictional company identity, read a market signal, compare effects across four divisions, commit, then review company health and simulated stock movements.
-FIRST VIEWPORT: The masthead, company profile fields, and quarter strip lead to three console rails: health left, one decision center, portfolio right; the exchange and operating log follow below.
-FORM: Experience-mode mission-control console; assigned structure 4 of seven grounded forms, seed dba190c1. The existing project's visual system remains the authority.
--->
 <!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="가상의 테크 기업을 운영하고 분기 결정을 내리며 모의 주식시장에 투자하는 무제한 경영 시뮬레이션.">
-  <title>NOVA SYSTEMS — 경영 콘솔</title>
-  <style>:root {
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="기술 회사를 꾸리고, 제품을 만들고, 분기마다 다음 수를 정하는 경영 게임.">
+  <title>NOVA SYSTEMS — 회사 운영</title>
+  <style>
+:root {
   color-scheme: dark;
-  --page: #0f172a;
-  --panel: #1e293b;
-  --panel-raised: #334155;
-  --panel-deep: #0f172a;
-  --line: #475569;
-  --line-bright: #64748b;
-  --text: #f8fafc;
-  --muted: #cbd5e1;
-  --quiet: #94a3b8;
-  --cyan: #38bdf8;
-  --cyan-soft: #e0f2fe;
-  --yellow: #fbbf24;
-  --yellow-soft: #fde047;
-  --green: #22c55e;
-  --red: #f87171;
+  --page: #111827;
+  --panel: #1b2635;
+  --panel-raised: #263547;
+  --panel-deep: #141e2c;
+  --line: #374557;
+  --line-bright: #506176;
+  --text: #edf1f3;
+  --muted: #b6c0cb;
+  --quiet: #96a4b3;
+  --cyan: #77b5c2;
+  --cyan-soft: #c7dfe3;
+  --yellow: #c9b57a;
+  --yellow-soft: #dfcc91;
+  --green: #70b790;
+  --red: #d78b84;
   font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Pretendard", sans-serif;
   color: var(--text);
   background: var(--page);
@@ -102,11 +96,10 @@ a:focus-visible {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 2px solid var(--cyan);
+  border: 1px solid var(--cyan);
   color: var(--cyan);
   font-size: 20px;
-  font-weight: 900;
-  transform: skew(-7deg);
+  font-weight: 700;
 }
 
 .brand-copy {
@@ -118,7 +111,7 @@ a:focus-visible {
 .brand-copy strong {
   overflow-wrap: anywhere;
   font-size: 13px;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.04em;
 }
 
 .brand-copy small {
@@ -152,7 +145,7 @@ a:focus-visible {
 .nav-link:hover,
 .utility-button:hover {
   border-color: var(--cyan);
-  background: #334155;
+  background: var(--panel-raised);
 }
 
 .reset-button {
@@ -169,7 +162,7 @@ a:focus-visible {
   align-items: end;
   gap: 9px;
   border: 1px solid var(--line);
-  background: rgba(15, 23, 42, 0.9);
+  background: var(--panel);
   padding: 10px 12px;
   margin-bottom: 12px;
 }
@@ -222,16 +215,16 @@ a:focus-visible {
 .profile-button {
   min-height: 44px;
   border: 1px solid var(--cyan);
-  background: #0284c7;
+  background: var(--panel-raised);
   padding: 0 12px;
   color: var(--text);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .profile-button:hover {
-  background: #1d4ed8;
+  background: var(--line);
 }
 
 .intro-row {
@@ -245,7 +238,7 @@ a:focus-visible {
 .intro-row h1 {
   max-width: 820px;
   margin: 0;
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(23px, 2.5vw, 30px);
   line-height: 1.22;
   letter-spacing: -0.055em;
 }
@@ -271,7 +264,7 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 12px 26px;
   border: 1px solid var(--line);
-  background: rgba(15, 23, 42, 0.9);
+  background: var(--panel);
   padding: 8px 13px;
   margin-bottom: 12px;
 }
@@ -355,8 +348,8 @@ a:focus-visible {
   color: var(--quiet);
   font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -364,7 +357,7 @@ a:focus-visible {
   display: grid;
   gap: 3px;
   padding: 13px 0 12px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  border-bottom: 1px solid var(--line);
 }
 
 .metric-label,
@@ -407,7 +400,7 @@ a:focus-visible {
 
 .chart-grid {
   fill: none;
-  stroke: rgba(148, 163, 184, 0.28);
+  stroke: var(--line);
   stroke-width: 1;
   stroke-dasharray: 2 5;
 }
@@ -488,8 +481,8 @@ a:focus-visible {
   gap: 9px;
   color: var(--cyan-soft);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.025em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .signal-dot {
@@ -548,7 +541,11 @@ a:focus-visible {
 
 .decision-options {
   display: grid;
-  gap: 7px;
+  gap: 4px;
+}
+
+.decision-options[hidden] {
+  display: none;
 }
 
 .choice-button {
@@ -558,7 +555,8 @@ a:focus-visible {
   grid-template-columns: 29px minmax(0, 1fr) 12px;
   align-items: center;
   gap: 10px;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
+  border-bottom-color: var(--line);
   background: var(--panel-deep);
   padding: 9px 11px;
   text-align: left;
@@ -567,20 +565,19 @@ a:focus-visible {
 }
 
 .choice-button:hover {
-  transform: translateX(2px);
   border-color: var(--cyan);
   background: var(--panel-raised);
 }
 
 .choice-number {
   display: grid;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   place-items: center;
-  border: 1px solid var(--line-bright);
-  color: var(--yellow-soft);
-  font-size: 11px;
-  font-weight: 900;
+  border: 0;
+  color: var(--quiet);
+  font-size: 10px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -600,14 +597,8 @@ a:focus-visible {
   line-height: 1.45;
 }
 
-.choice-copy .choice-effects {
-  color: var(--cyan-soft);
-  font-size: 9px;
-  font-variant-numeric: tabular-nums;
-}
-
 .choice-arrow {
-  color: var(--cyan);
+  color: var(--quiet);
   font-size: 18px;
   text-align: right;
 }
@@ -617,9 +608,55 @@ a:focus-visible {
   margin: auto 0 0;
   border-top: 1px solid var(--line);
   padding: 9px 0 0;
-  color: var(--yellow-soft);
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.45;
+}
+
+.game-over-panel {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+  border-top: 1px solid var(--red);
+  margin-top: 14px;
+  padding-top: 13px;
+}
+
+.game-over-panel[hidden] {
+  display: none;
+}
+
+.game-over-panel h3,
+.game-over-panel p {
+  margin: 0;
+}
+
+.game-over-panel h3 {
+  color: var(--red);
+  font-size: 17px;
+}
+
+.game-over-panel p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.restart-game-button {
+  min-height: 42px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-raised);
+  padding: 0 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.restart-game-button:hover {
+  border-color: var(--cyan);
+  background: var(--line);
 }
 
 .panel-intro {
@@ -808,16 +845,16 @@ a:focus-visible {
 .product-submit {
   min-height: 44px;
   border: 1px solid var(--cyan);
-  background: #0284c7;
+  background: var(--panel-raised);
   padding: 0 13px;
   color: var(--text);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .product-submit:hover {
-  background: #1d4ed8;
+  background: var(--line);
 }
 
 .product-submit:disabled {
@@ -858,7 +895,7 @@ a:focus-visible {
   grid-template-columns: 90px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px 14px;
-  border-top: 1px solid rgba(148, 163, 184, 0.28);
+  border-top: 1px solid var(--line);
   padding: 10px 0;
 }
 
@@ -899,7 +936,7 @@ a:focus-visible {
 
 .empty-products {
   display: block;
-  border-top: 1px solid rgba(148, 163, 184, 0.28);
+  border-top: 1px solid var(--line);
   padding: 10px 0 2px;
 }
 
@@ -928,7 +965,7 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 86px minmax(0, 1fr);
   gap: 5px 12px;
-  border-bottom: 1px solid rgba(80, 103, 130, 0.35);
+  border-bottom: 1px solid var(--line);
   padding: 10px 1px;
 }
 
@@ -974,7 +1011,7 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 18px minmax(0, 1fr);
   gap: 8px;
-  border-bottom: 1px solid rgba(80, 103, 130, 0.35);
+  border-bottom: 1px solid var(--line);
   padding: 10px 0;
 }
 
@@ -991,12 +1028,12 @@ a:focus-visible {
   border: 1px solid var(--line-bright);
   color: var(--quiet);
   font-size: 10px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .milestone-list li.complete .milestone-check {
   border-color: var(--green);
-  background: rgba(74, 222, 128, 0.12);
+  background: var(--panel);
   color: var(--green);
 }
 
@@ -1177,7 +1214,7 @@ a:focus-visible {
     min-height: 70px;
     grid-template-columns: 26px minmax(0, 1fr) 10px;
     gap: 8px;
-    padding: 9px;
+    padding: 9px 6px;
   }
 
   .lower-grid {
@@ -1270,18 +1307,19 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+
 </style>
   
 </head>
 <body>
   <div class="app-shell">
     <header class="masthead">
-      <a class="brand" href="index.html" aria-label="NOVA SYSTEMS 경영 콘솔 홈">
+      <a class="brand" href="company-game.html" aria-label="회사 운영 홈">
         <span class="brand-mark" aria-hidden="true">N</span>
-        <span class="brand-copy"><strong id="companyNameLabel">NOVA SYSTEMS</strong><small>경영 콘솔</small></span>
+        <span class="brand-copy"><strong id="companyNameLabel">NOVA SYSTEMS</strong><small>회사 운영</small></span>
       </a>
       <nav class="masthead-actions" aria-label="게임 메뉴">
-        <a class="nav-link" href="company-game-standalone.html" aria-label="단일 파일 게임 열기">단일 파일 버전</a>
+        <a class="nav-link" href="index.html" aria-label="기존 3D 비행 게임으로 돌아가기">기존 비행 게임</a>
         <button class="utility-button" id="saveButton" type="button">지금 저장</button>
         <button class="utility-button reset-button" id="resetButton" type="button">새 회사</button>
       </nav>
@@ -1290,8 +1328,8 @@ a:focus-visible {
     <main class="game-shell">
       <section class="intro-row" aria-labelledby="pageTitle">
         <div>
-          <h1 id="pageTitle">한 분기, 한 번의 결정. 회사의 방향이 바뀝니다.</h1>
-          <p>대표이사 <strong id="ceoNameLabel">이도현</strong> · 당신의 결정이 기술과 시장에 남기는 변화를 확인하세요.</p>
+          <h1 id="pageTitle">이번 분기엔, 어디에 힘을 쓸까요?</h1>
+          <p><strong id="ceoNameLabel">이도현</strong> 대표가 되어 회사를 꾸리고 제품을 키워보세요.</p>
         </div>
         <p class="save-status" id="saveStatus" role="status" aria-live="polite">저장 상태를 확인하는 중…</p>
       </section>
@@ -1299,7 +1337,7 @@ a:focus-visible {
       <form class="identity-strip" id="companyIdentityForm">
         <div class="identity-heading">
           <strong>회사 프로필</strong>
-          <span>이름과 종목 코드는 언제든 바꿀 수 있습니다.</span>
+          <span>필요하면 나중에 바꿔도 됩니다.</span>
         </div>
         <label>회사 이름
           <input id="companyNameInput" name="companyName" type="text" value="NOVA SYSTEMS" maxlength="36" autocomplete="organization" required>
@@ -1316,98 +1354,103 @@ a:focus-visible {
       <section class="quarter-strip" aria-label="현재 운영 정보">
         <div class="quarter-stamp">
           <span class="status-light" aria-hidden="true"></span>
-          <span>운영 중</span>
+          <span>진행 중</span>
           <strong id="quarterLabel">2027년 1분기</strong>
         </div>
-        <p>일상 운영 흐름 <strong id="operatingFlow">+₩0.8조</strong><span> / 분기</span></p>
-        <p class="sandbox-note">무제한 샌드박스 · 언제든 새 회사로 시작 가능</p>
+        <p>분기 현금 흐름 <strong id="operatingFlow">+₩0.2조</strong></p>
+        <p class="sandbox-note">현금·회사 가치·신뢰·사기·팀 역량 중 하나가 0이면 회사가 문을 닫습니다.</p>
       </section>
 
       <div class="dashboard-grid">
         <aside class="instrument-panel metrics-panel" aria-labelledby="metricsTitle">
           <div class="panel-heading">
             <h2 id="metricsTitle">회사 상태</h2>
-            <span class="panel-code">실시간 지표</span>
+            <span class="panel-code">현재 수치</span>
           </div>
 
           <div class="cash-readout metric-block">
             <span class="metric-label">가용 현금</span>
-            <strong id="cashValue">₩18.4조</strong>
-            <small>일상 운영과 투자에 사용</small>
+            <strong id="cashValue">₩12.0조</strong>
+            <small>운영과 제품 개발에 쓸 수 있는 돈</small>
           </div>
 
           <div class="value-readout metric-block">
-            <span class="metric-label">기업 가치</span>
+            <span class="metric-label">회사 가치</span>
             <strong id="valuationValue">₩86.2조</strong>
             <svg class="trajectory-chart" viewBox="0 0 240 88" role="img" aria-labelledby="chartTitle chartDescription">
-              <title id="chartTitle">기업 가치 추이</title>
-              <desc id="chartDescription">첫 분기부터의 기업 가치 변화가 여기에 표시됩니다.</desc>
+              <title id="chartTitle">회사 가치 추이</title>
+              <desc id="chartDescription">첫 분기부터의 회사 가치 변화가 여기에 표시됩니다.</desc>
               <path class="chart-grid" d="M8 20H232M8 44H232M8 68H232"></path>
               <path id="valuationPath" class="chart-line" d="M8 62 L232 62"></path>
               <circle id="valuationPoint" class="chart-point" cx="232" cy="62" r="4"></circle>
             </svg>
-            <small id="chartCaption">첫 분기 기록을 기다리는 중</small>
+            <small id="chartCaption">첫 결정 뒤부터 기록됩니다.</small>
           </div>
 
           <div class="meter-block">
-            <div class="meter-heading"><span>대중 신뢰</span><strong id="trustValue">65 / 100</strong></div>
-            <div class="meter-track" role="progressbar" aria-label="대중 신뢰" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><span id="trustBar"></span></div>
+            <div class="meter-heading"><span>고객 신뢰</span><strong id="trustValue">65 / 100</strong></div>
+            <div class="meter-track" role="progressbar" aria-label="고객 신뢰" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><span id="trustBar"></span></div>
           </div>
           <div class="meter-block">
-            <div class="meter-heading"><span>직원 사기</span><strong id="moraleValue">68 / 100</strong></div>
-            <div class="meter-track morale-track" role="progressbar" aria-label="직원 사기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span id="moraleBar"></span></div>
+            <div class="meter-heading"><span>팀 사기</span><strong id="moraleValue">68 / 100</strong></div>
+            <div class="meter-track morale-track" role="progressbar" aria-label="팀 사기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span id="moraleBar"></span></div>
           </div>
 
-          <p class="metric-footnote" id="healthSignal">안정적인 운영 기반을 유지하고 있습니다.</p>
+          <p class="metric-footnote" id="healthSignal">지금은 큰 변동 없이 운영되고 있어요.</p>
         </aside>
 
         <section class="decision-console" aria-labelledby="decisionTitle">
           <div class="signal-header">
             <span class="signal-dot" aria-hidden="true"></span>
-            <span id="sectorLabel">시장 신호 · 모빌리티</span>
+            <span id="sectorLabel">이번 분기 · 모빌리티</span>
             <span class="signal-quarter" id="decisionQuarter">2027 · Q1</span>
           </div>
           <div class="briefing-copy">
-            <h2 id="decisionTitle">새 분기 브리핑</h2>
-            <p id="decisionDescription">시장 상황을 불러오는 중입니다.</p>
+            <h2 id="decisionTitle">새 소식이 도착했습니다</h2>
+            <p id="decisionDescription">회사 안팎의 일을 살펴보고 다음 수를 골라보세요.</p>
           </div>
           <div class="choice-heading">
-            <h3>어떤 결정을 내릴까요?</h3>
-            <span>선택 즉시 다음 분기로 진행</span>
+            <h3>어떻게 할까요?</h3>
+            <span>하나를 고르면 다음 분기로 넘어갑니다.</span>
           </div>
           <div class="decision-options" id="decisionOptions" aria-label="경영 선택지"></div>
-          <p class="decision-result" id="decisionResult" role="status" aria-live="polite">첫 결정을 내리면 회사의 변화가 여기에 기록됩니다.</p>
+          <p class="decision-result" id="decisionResult" role="status" aria-live="polite">첫 결정을 내리면 결과를 여기에 남깁니다.</p>
+          <section class="game-over-panel" id="gameOverPanel" hidden aria-labelledby="gameOverTitle" aria-live="assertive">
+            <h3 id="gameOverTitle">회사 운영 종료</h3>
+            <p id="gameOverReason"></p>
+            <button class="restart-game-button" id="restartGameButton" type="button">새 회사로 다시 시작</button>
+          </section>
         </section>
 
         <aside class="instrument-panel portfolio-panel" aria-labelledby="portfolioTitle">
           <div class="panel-heading">
-            <h2 id="portfolioTitle">사업 포트폴리오</h2>
-            <span class="panel-code">4개 사업부</span>
+            <h2 id="portfolioTitle">사업 현황</h2>
+            <span class="panel-code">4개 팀</span>
           </div>
-          <p class="panel-intro">각 사업의 실행력을 키우며 균형을 잡으세요.</p>
+          <p class="panel-intro">각 팀의 역량은 분기 수익에도 영향을 줍니다.</p>
           <ul class="division-list" id="divisionList">
             <li class="division-row" data-division="mobility">
-              <div><strong>모빌리티</strong><span>전기차 · 에너지</span></div>
+              <div><strong>차량·에너지</strong><span>전기차 · 저장 장치</span></div>
               <b class="division-score">61</b>
-              <div class="division-track" role="progressbar" aria-label="모빌리티 실행력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="61"><span></span></div>
+              <div class="division-track" role="progressbar" aria-label="차량·에너지 팀 역량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="61"><span></span></div>
             </li>
             <li class="division-row" data-division="orbital">
               <div><strong>오빗 랩</strong><span>우주 · 발사체</span></div>
               <b class="division-score">55</b>
-              <div class="division-track" role="progressbar" aria-label="오빗 랩 실행력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span></span></div>
+              <div class="division-track" role="progressbar" aria-label="오빗 랩 팀 역량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span></span></div>
             </li>
             <li class="division-row" data-division="intelligence">
-              <div><strong>인텔리전스</strong><span>AI · 자동화</span></div>
+              <div><strong>AI·로봇</strong><span>AI · 자동화</span></div>
               <b class="division-score">58</b>
-              <div class="division-track" role="progressbar" aria-label="인텔리전스 실행력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58"><span></span></div>
+              <div class="division-track" role="progressbar" aria-label="AI·로봇 팀 역량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58"><span></span></div>
             </li>
             <li class="division-row" data-division="signal">
-              <div><strong>시그널</strong><span>소셜 · 커뮤니티</span></div>
+              <div><strong>커뮤니티</strong><span>소셜 · 소통</span></div>
               <b class="division-score">52</b>
-              <div class="division-track" role="progressbar" aria-label="시그널 실행력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><span></span></div>
+              <div class="division-track" role="progressbar" aria-label="커뮤니티 팀 역량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><span></span></div>
             </li>
           </ul>
-          <p class="portfolio-footnote">실행력은 해당 사업의 분기 운영 수익에도 반영됩니다.</p>
+          <p class="portfolio-footnote">팀 역량은 수익에 보탬이 됩니다. 운영비와 신뢰·팀 사기 관리도 중요합니다.</p>
         </aside>
       </div>
 
@@ -1415,9 +1458,9 @@ a:focus-visible {
         <div class="panel-heading">
           <div class="market-title-group">
             <h2 id="marketTitle">우리 회사 주식</h2>
-            <span class="market-disclaimer">모의 시세 · 기업 가치에 따라 변동</span>
+            <span class="market-disclaimer">가상 주가 · 회사 가치에 따라 변동</span>
           </div>
-          <span class="panel-code">자사 종목</span>
+          <span class="panel-code">우리 회사</span>
         </div>
 
         <div class="issuer-strip" aria-label="내 회사 상장 정보">
@@ -1428,24 +1471,24 @@ a:focus-visible {
             <strong id="issuerPrice">₩26,940</strong>
             <small id="issuerChange" data-direction="flat">— 0.0%</small>
           </div>
-          <div><span>시가총액</span><strong id="issuerValuation">₩86.2조</strong></div>
+          <div><span>회사 가치</span><strong id="issuerValuation">₩86.2조</strong></div>
           <div><span>발행 주식</span><strong>32억 주</strong></div>
         </div>
 
-        <p class="market-status" id="marketStatus" role="status" aria-live="polite">분기 결정을 내리거나 신제품을 설계하면 자사 모의 주가가 갱신됩니다.</p>
+        <p class="market-status" id="marketStatus" role="status" aria-live="polite">회사가 성장하면 주가도 함께 움직입니다.</p>
       </section>
 
       <section class="product-studio instrument-panel" aria-labelledby="productTitle">
         <div class="panel-heading">
           <div class="product-heading-group">
-            <h2 id="productTitle">신제품 모델 스튜디오</h2>
-            <span class="panel-code">직접 설계</span>
+            <h2 id="productTitle">새 제품 만들기</h2>
+            <span class="panel-code">제품 개발</span>
           </div>
           <span class="panel-code" id="productCount">0개 모델</span>
         </div>
-        <p class="product-intro">전기 세단·SUV·밴부터 로봇, 에너지 저장 장치, 위성까지 모델을 만들어 보세요. 설계 방향에 따라 회사 지표와 기업 가치가 달라집니다.</p>
+        <p class="product-intro">차, 로봇, 배터리, 위성 중 하나를 골라 이름과 개발 방향을 정해보세요.</p>
         <form class="product-form" id="productForm">
-          <label>모델 이름
+          <label>제품 이름
             <input id="productNameInput" name="productName" type="text" maxlength="32" placeholder="예: NOVA Trail" required>
           </label>
           <label>제품 종류
@@ -1469,54 +1512,59 @@ a:focus-visible {
               <option value="sustainability">지속 가능성</option>
             </select>
           </label>
-          <button class="product-submit" type="submit">모델 설계 · 다음 분기</button>
+          <button class="product-submit" type="submit">개발 시작 · 다음 분기</button>
         </form>
         <p class="product-estimate" id="productEstimate" aria-live="polite">예상 개발비를 계산하는 중입니다.</p>
-        <p class="product-status" id="productStatus" role="status" aria-live="polite">모델을 설계하면 개발비가 들고, 다음 분기로 넘어가며 사업 실행력과 모의 주가가 변합니다.</p>
+        <p class="product-status" id="productStatus" role="status" aria-live="polite">개발비는 회사 현금에서 빠져나갑니다. 출시 방향에 따라 팀과 회사 가치도 달라집니다.</p>
         <ul class="product-list" id="productList" aria-label="설계한 제품 모델">
-          <li class="empty-products">첫 모델을 설계하면 이름과 사양이 여기에 쌓입니다.</li>
+          <li class="empty-products">아직 만든 제품이 없습니다.</li>
         </ul>
       </section>
 
       <div class="lower-grid">
         <section class="instrument-panel log-panel" aria-labelledby="logTitle">
           <div class="panel-heading">
-            <h2 id="logTitle">경영 기록</h2>
-            <span class="panel-code" id="logCount">0 QUARTERS</span>
+            <h2 id="logTitle">지난 분기</h2>
+            <span class="panel-code" id="logCount">0분기</span>
           </div>
           <ol class="decision-log" id="decisionLog">
-            <li class="empty-log">첫 분기 결정을 내리면 이곳에 기록됩니다.</li>
+            <li class="empty-log">결정이 쌓이면 여기서 다시 볼 수 있어요.</li>
           </ol>
         </section>
 
         <section class="instrument-panel milestone-panel" aria-labelledby="milestoneTitle">
           <div class="panel-heading">
-            <h2 id="milestoneTitle">경영 목표</h2>
-            <span class="panel-code" id="milestoneCount">0 / 4 달성</span>
+            <h2 id="milestoneTitle">회사 목표</h2>
+            <span class="panel-code" id="milestoneCount">0 / 4</span>
           </div>
           <ul class="milestone-list" id="milestoneList"></ul>
         </section>
       </div>
 
       <footer class="game-footer">
-        <span>시뮬레이션 속 수치와 기업은 모두 허구입니다. 특정 인물이나 회사의 공식 제품이 아닙니다.</span>
-        <span>숫자 키 1–3으로 선택할 수 있습니다.</span>
+        <span>회사와 주가는 게임을 위해 만든 가상 설정입니다.</span>
+        <span>숫자 키 1–3으로 선택할 수 있어요.</span>
       </footer>
     </main>
   </div>
-<script>(function () {
+
+<script>
+(function () {
   'use strict';
 
   const STORAGE_KEY = 'nova-company-sim-v1';
-  const GAME_VERSION = 3;
+  const GAME_VERSION = 5;
   const SHARE_COUNT = 3200000000;
+  const DEVELOPMENT_COST_MULTIPLIER = 1.25;
+  const POSITIVE_OUTCOME_MULTIPLIER = 1.5;
+  const NEGATIVE_OUTCOME_MULTIPLIER = 1.75;
   const TRADE_FEE_RATE = 0.0015;
   const DIVISION_KEYS = ['mobility', 'orbital', 'intelligence', 'signal'];
   const divisionNames = {
-    mobility: '모빌리티',
+    mobility: '차량·에너지',
     orbital: '오빗 랩',
-    intelligence: '인텔리전스',
-    signal: '시그널'
+    intelligence: 'AI·로봇',
+    signal: '커뮤니티'
   };
   const marketSecurities = [
     { ticker: 'EVOL', name: '에코모션', sector: '배터리 · 전기차', division: 'mobility', initialPrice: 31200 },
@@ -1545,18 +1593,18 @@ a:focus-visible {
 
   const eventDeck = [
     {
-      sector: '모빌리티',
+      sector: '차량·에너지',
       division: 'mobility',
-      title: '배터리 공장, 생산 일정이 밀리고 있습니다.',
-      description: '실리콘 음극 셀의 초기 충·방전 수율이 예상보다 낮습니다. 출시 속도와 현장 팀의 부담 사이에서 우선순위를 정해야 합니다.',
+      title: '배터리 공장 일정이 밀립니다',
+      description: '새 실리콘 음극 셀을 시험했더니, 충·방전 뒤에도 정상 작동하는 비율이 예상보다 낮습니다. 출시일을 미룰지, 생산 라인을 다시 손볼지 정해야 합니다.',
       options: [
-        { title: '공정 개선팀을 긴급 투입한다', note: '현장 인력을 보강하고 생산 라인을 다시 설계합니다.', effects: { cash: -1.2, valuation: 2.4, trust: 1, morale: 4, division: 9 } },
-        { title: '출시 일정을 조정하고 품질을 지킨다', note: '속도는 늦추지만 검증과 팀의 회복 시간을 확보합니다.', effects: { cash: -0.3, valuation: 0.9, trust: 5, morale: 6, division: 4 } },
-        { title: '현재 라인으로 생산량을 밀어붙인다', note: '단기 비용은 줄지만 품질 리스크가 커집니다.', effects: { cash: 0.6, valuation: 1.8, trust: -8, morale: -5, division: -3 } }
+        { title: '개선팀을 보내 생산 라인을 다시 본다', note: '현장 인력을 보태고 공정을 재정비합니다.', effects: { cash: -1.2, valuation: 2.4, trust: 1, morale: 4, division: 9 } },
+        { title: '출시를 늦추고 불량률부터 잡는다', note: '일정은 미뤄지지만 품질과 팀의 페이스를 지킬 수 있습니다.', effects: { cash: -0.3, valuation: 0.9, trust: 5, morale: 6, division: 4 } },
+        { title: '예정대로 생산량을 늘린다', note: '당장 비용은 아끼지만 불량과 재작업이 늘 수 있습니다.', effects: { cash: 0.6, valuation: 1.8, trust: -8, morale: -5, division: -3 } }
       ]
     },
     {
-      sector: '오빗 랩',
+      sector: '우주 사업',
       division: 'orbital',
       title: '첫 민간 화물선 계약이 도착했습니다.',
       description: '1단 엔진의 재점화 시험까지 통과하면 화물 발사 계약을 따낼 수 있습니다. 성공을 약속하려면 지금 투자해야 합니다.',
@@ -1567,7 +1615,7 @@ a:focus-visible {
       ]
     },
     {
-      sector: '인텔리전스',
+      sector: 'AI·로봇',
       division: 'intelligence',
       title: '새 AI 기능의 데이터 사용 범위를 정해야 합니다.',
       description: '새 모델을 학습할 때 이용자 대화 로그를 어디까지 쓸지 정해야 합니다. 명시적 동의와 비식별 처리 기준도 함께 설계하세요.',
@@ -1578,7 +1626,7 @@ a:focus-visible {
       ]
     },
     {
-      sector: '시그널',
+      sector: '커뮤니티',
       division: 'signal',
       title: '커뮤니티 이용자가 빠르게 줄고 있습니다.',
       description: '불쾌한 콘텐츠 신고가 늘면서 대화량은 줄었습니다. 건강한 대화 환경과 체류 시간 중 무엇을 우선할까요?',
@@ -1600,10 +1648,10 @@ a:focus-visible {
       ]
     },
     {
-      sector: '조직',
+      sector: '팀 운영',
       division: 'intelligence',
       title: '핵심 팀에서 피로가 쌓이고 있습니다.',
-      description: '연속된 출시와 야간 대응으로 직원 사기가 내려갔습니다. 지금의 속도를 유지할지, 팀이 회복할 시간을 만들지 결정하세요.',
+      description: '연속된 출시와 야간 대응으로 팀 사기가 떨어졌습니다. 일정을 그대로 갈지, 회복 시간을 줄지 정해야 합니다.',
       options: [
         { title: '휴식 주간과 인력 보강을 승인한다', note: '단기 지출을 늘려 팀의 지속 가능한 속도를 확보합니다.', effects: { cash: -1.0, valuation: 0.7, trust: 2, morale: 12, division: 5 } },
         { title: '핵심 일정만 남기고 우선순위를 줄인다', note: '팀의 부담을 낮추면서 중요한 약속은 지킵니다.', effects: { cash: -0.2, valuation: 0.4, trust: 3, morale: 8, division: 2 } },
@@ -1611,7 +1659,7 @@ a:focus-visible {
       ]
     },
     {
-      sector: '오빗 랩',
+      sector: '우주 사업',
       division: 'orbital',
       title: '발사 시험에 예상 밖의 변수가 생겼습니다.',
       description: '센서 로그에서 작은 편차가 발견됐습니다. 시험을 계속하면 일정을 지킬 수 있지만, 원인을 찾는 데는 시간이 듭니다.',
@@ -1622,7 +1670,7 @@ a:focus-visible {
       ]
     },
     {
-      sector: '모빌리티',
+      sector: '차량·에너지',
       division: 'mobility',
       title: '새 에너지 저장 시스템의 수요가 커지고 있습니다.',
       description: '전력망 운영사들이 시범 설치를 문의했습니다. 생산 규모와 현장 지원을 어디까지 준비할지 선택하세요.',
@@ -1823,9 +1871,9 @@ a:focus-visible {
 
   const milestones = [
     { name: '현금 흐름 안정', detail: '가용 현금 ₩20조를 확보한다.', isComplete: function (state) { return state.cash >= 20; } },
-    { name: '사람이 만드는 속도', detail: '직원 사기 80점을 달성한다.', isComplete: function (state) { return state.morale >= 80; } },
-    { name: '신뢰 기반 성장', detail: '대중 신뢰 80점을 달성한다.', isComplete: function (state) { return state.trust >= 80; } },
-    { name: '사업 엔진 확장', detail: '세 사업의 실행력을 70점 이상으로 높인다.', isComplete: function (state) { return Object.values(state.divisions).filter(function (value) { return value >= 70; }).length >= 3; } }
+    { name: '팀이 힘을 낼 수 있는 회사', detail: '팀 사기 80점을 넘긴다.', isComplete: function (state) { return state.morale >= 80; } },
+    { name: '고객이 믿고 찾는 회사', detail: '고객 신뢰 80점을 넘긴다.', isComplete: function (state) { return state.trust >= 80; } },
+    { name: '고르게 성장한 사업', detail: '세 팀의 역량을 70점 이상으로 키운다.', isComplete: function (state) { return Object.values(state.divisions).filter(function (value) { return value >= 70; }).length >= 3; } }
   ];
 
   const elements = {
@@ -1860,6 +1908,9 @@ a:focus-visible {
     decisionDescription: document.getElementById('decisionDescription'),
     decisionOptions: document.getElementById('decisionOptions'),
     decisionResult: document.getElementById('decisionResult'),
+    gameOverPanel: document.getElementById('gameOverPanel'),
+    gameOverReason: document.getElementById('gameOverReason'),
+    restartGameButton: document.getElementById('restartGameButton'),
     divisionList: document.getElementById('divisionList'),
     decisionLog: document.getElementById('decisionLog'),
     logCount: document.getElementById('logCount'),
@@ -1879,11 +1930,13 @@ a:focus-visible {
   function makeInitialState() {
     return {
       version: GAME_VERSION,
+      isGameOver: false,
+      failureReason: '',
       companyName: 'NOVA SYSTEMS',
       ceoName: '이도현',
       ticker: 'NOVA',
       turn: 0,
-      cash: 18.4,
+      cash: 12.0,
       valuation: 86.2,
       trust: 65,
       morale: 68,
@@ -1919,7 +1972,7 @@ a:focus-visible {
   function renderProductEstimate() {
     const productType = productTypes[elements.productTypeInput.value];
     if (!productType) return;
-    const cost = roundToTenth(productType.cost + Math.min(state.productSerial, 5) * 0.05);
+    const cost = productDevelopmentCost(productType);
     const resultingCash = roundToTenth(state.cash + operatingFlow() - cost);
     elements.productEstimate.textContent = '예상 개발비 ' + formatMoney(cost) +
       ' · 분기 운영 현금흐름 반영 후 가용 현금 ' + formatMoney(resultingCash);
@@ -1930,7 +1983,7 @@ a:focus-visible {
     elements.productCount.textContent = state.products.length + '개 모델';
 
     if (state.products.length === 0) {
-      appendText(elements.productList, 'li', 'empty-products', '첫 모델을 설계하면 이름과 사양이 여기에 쌓입니다.');
+      appendText(elements.productList, 'li', 'empty-products', '아직 만든 제품이 없습니다.');
       return;
     }
 
@@ -1958,7 +2011,7 @@ a:focus-visible {
       typeof value.ticker === 'string' && /^[A-Z0-9]{2,5}$/.test(value.ticker) &&
       Number.isInteger(value.turn) && value.turn >= 0 &&
       Number.isFinite(value.cash) &&
-      Number.isFinite(value.valuation) && value.valuation >= 1 &&
+      Number.isFinite(value.valuation) && value.valuation >= 0 &&
       Number.isFinite(value.trust) && value.trust >= 0 && value.trust <= 100 &&
       Number.isFinite(value.morale) && value.morale >= 0 && value.morale <= 100 &&
       (value.issuerChange === undefined || Number.isFinite(value.issuerChange)) &&
@@ -1973,6 +2026,8 @@ a:focus-visible {
           typeof entry.choice === 'string' && typeof entry.result === 'string';
       }) &&
       typeof value.lastResult === 'string' &&
+      (value.isGameOver === undefined || typeof value.isGameOver === 'boolean') &&
+      (value.failureReason === undefined || typeof value.failureReason === 'string') &&
       Number.isFinite(value.investmentCash) && value.investmentCash >= 0 &&
       value.stockPrices && marketSecurities.every(function (security) {
         return Number.isFinite(value.stockPrices[security.ticker]) && value.stockPrices[security.ticker] > 0;
@@ -2034,7 +2089,7 @@ a:focus-visible {
       if (isValidLegacyState(parsed)) {
         return Object.assign(makeInitialState(), {
           turn: parsed.turn,
-          cash: parsed.cash,
+          cash: parsed.turn === 0 && parsed.cash === 18.4 ? 12.0 : parsed.cash,
           valuation: parsed.valuation,
           trust: parsed.trust,
           morale: parsed.morale,
@@ -2049,6 +2104,11 @@ a:focus-visible {
         return makeInitialState();
       }
 
+      if (parsed.version < GAME_VERSION && parsed.turn === 0 && parsed.cash === 18.4) {
+        parsed.cash = 12.0;
+      }
+      if (parsed.isGameOver === undefined) parsed.isGameOver = false;
+      if (parsed.failureReason === undefined) parsed.failureReason = '';
       if (parsed.issuerChange === undefined) parsed.issuerChange = 0;
       if (parsed.products === undefined) parsed.products = [];
       if (parsed.productSerial === undefined) parsed.productSerial = 0;
@@ -2062,6 +2122,7 @@ a:focus-visible {
   }
 
   let state = readSavedState();
+  if (updateGameOverState()) saveState();
 
   function roundToTenth(value) {
     return Math.round((value + Number.EPSILON) * 10) / 10;
@@ -2112,8 +2173,53 @@ a:focus-visible {
   }
 
   function operatingFlow() {
-    const baseFlow = 0.25 + averageDivisionStrength() / 100 * 0.75;
-    return roundToTenth(state.cash < 0 ? baseFlow - 0.6 : baseFlow);
+    const revenue = 0.1 + averageDivisionStrength() / 100 * 0.5;
+    const lowTrustPenalty = state.trust < 45 ? 0.2 : 0;
+    const lowMoralePenalty = state.morale < 45 ? 0.2 : 0;
+    const debtPenalty = state.cash < 0 ? 0.8 : 0;
+    return roundToTenth(revenue - 0.2 - lowTrustPenalty - lowMoralePenalty - debtPenalty);
+  }
+
+  function quarterlyValuationGrowth() {
+    const strengthGrowth = (averageDivisionStrength() - 50) * 0.012;
+    const trustGrowth = state.trust < 45 ? -0.45 : state.trust >= 75 ? 0.1 : 0;
+    const moraleGrowth = state.morale < 45 ? -0.25 : state.morale >= 80 ? 0.05 : 0;
+    return 0.15 + strengthGrowth + trustGrowth + moraleGrowth;
+  }
+
+  function productDevelopmentCost(productType) {
+    const baseCost = productType.cost + Math.min(state.productSerial, 5) * 0.05;
+    return roundToTenth(baseCost * DEVELOPMENT_COST_MULTIPLIER);
+  }
+
+  function strongerOutcome(value) {
+    if (value > 0) return value * POSITIVE_OUTCOME_MULTIPLIER;
+    if (value < 0) return value * NEGATIVE_OUTCOME_MULTIPLIER;
+    return 0;
+  }
+
+  function strongerScoreOutcome(value) {
+    const outcome = strongerOutcome(value);
+    return Math.sign(outcome) * Math.round(Math.abs(outcome));
+  }
+
+  function readFailureReason() {
+    if (state.cash <= 0) return '운영 자금이 바닥나 회사가 파산했습니다.';
+    if (state.valuation <= 0) return '회사 가치가 0이 되어 더는 사업을 이어갈 수 없습니다.';
+    if (state.trust <= 0) return '고객 신뢰가 바닥나 회사가 문을 닫았습니다.';
+    if (state.morale <= 0) return '팀이 무너져 회사를 더 운영할 수 없습니다.';
+    const failedDivision = DIVISION_KEYS.find(function (key) { return state.divisions[key] <= 0; });
+    if (failedDivision) return divisionNames[failedDivision] + ' 팀 역량이 0이 되어 사업을 접었습니다.';
+    return '';
+  }
+
+  function updateGameOverState() {
+    if (state.isGameOver) return true;
+    const reason = readFailureReason();
+    if (!reason) return false;
+    state.isGameOver = true;
+    state.failureReason = reason;
+    return true;
   }
 
   function currentEvent() {
@@ -2165,16 +2271,6 @@ a:focus-visible {
       copy.className = 'choice-copy';
       appendText(copy, 'strong', '', option.title);
       appendText(copy, 'small', '', option.note);
-      appendText(
-        copy,
-        'small',
-        'choice-effects',
-        '분기 후 현금 ' + formatSignedMoney(roundToTenth(option.effects.cash + operatingFlow())) +
-        ' · 시총 ' + formatSignedMoney(option.effects.valuation) +
-        ' · 신뢰 ' + formatSignedScore(option.effects.trust) +
-        ' · 사기 ' + formatSignedScore(option.effects.morale) +
-        ' · 사업 실행력 ' + formatSignedScore(option.effects.division)
-      );
       button.appendChild(copy);
       appendText(button, 'span', 'choice-arrow', '›');
       elements.decisionOptions.appendChild(button);
@@ -2211,18 +2307,18 @@ a:focus-visible {
     elements.valuationPoint.setAttribute('cx', String(lastPoint.x));
     elements.valuationPoint.setAttribute('cy', String(lastPoint.y));
     elements.chartCaption.textContent = state.turn === 0
-      ? '첫 분기 기록을 기다리는 중'
-      : '최근 ' + values.length + '개 구간 · 총 ' + state.turn + '분기';
+      ? '첫 결정 뒤부터 기록됩니다.'
+      : '최근 ' + values.length + '분기 · 누적 ' + state.turn + '분기';
     document.getElementById('chartDescription').textContent =
-      '최근 ' + values.length + '개 구간에서 기업 가치가 ' + formatMoney(values[0]) + '에서 ' + formatMoney(state.valuation) + '로 변했습니다.';
+      '회사 가치가 ' + formatMoney(values[0]) + '에서 ' + formatMoney(state.valuation) + '로 변했습니다.';
   }
 
   function renderLog() {
     elements.decisionLog.replaceChildren();
-    elements.logCount.textContent = state.turn + '분기';
+    elements.logCount.textContent = state.turn + '분기 기록';
 
     if (state.log.length === 0) {
-      appendText(elements.decisionLog, 'li', 'empty-log', '첫 분기 결정을 내리면 이곳에 기록됩니다.');
+      appendText(elements.decisionLog, 'li', 'empty-log', '아직 결정 기록이 없습니다.');
       return;
     }
 
@@ -2257,18 +2353,21 @@ a:focus-visible {
       elements.milestoneList.appendChild(item);
     });
 
-    elements.milestoneCount.textContent = completed + ' / ' + milestones.length + ' 달성';
+    elements.milestoneCount.textContent = completed + ' / ' + milestones.length + ' 완료';
   }
 
   function renderHealthSignal() {
     if (state.cash < 0) {
-      elements.healthSignal.textContent = '현금이 마이너스입니다. 수익성 있는 선택으로 유동성을 회복하세요.';
+      elements.healthSignal.textContent = '회사가 적자입니다. 현금 흐름을 먼저 회복해야 합니다.';
       elements.healthSignal.dataset.tone = 'warning';
-    } else if (state.trust < 35 || state.morale < 35) {
-      elements.healthSignal.textContent = '운영 신호에 주의가 필요합니다. 신뢰와 팀 회복을 함께 살펴보세요.';
+    } else if (state.cash < 5) {
+      elements.healthSignal.textContent = '현금이 빠듯합니다. 개발비와 운영비를 아껴야 합니다.';
+      elements.healthSignal.dataset.tone = 'warning';
+    } else if (state.trust < 45 || state.morale < 45) {
+      elements.healthSignal.textContent = '신뢰나 팀 사기가 낮으면 회사 성장과 수익이 둔화됩니다.';
       elements.healthSignal.dataset.tone = 'warning';
     } else {
-      elements.healthSignal.textContent = '안정적인 운영 기반을 유지하고 있습니다.';
+      elements.healthSignal.textContent = '지금은 큰 변동 없이 운영되고 있어요.';
       elements.healthSignal.dataset.tone = 'steady';
     }
   }
@@ -2294,22 +2393,22 @@ a:focus-visible {
       state.stockChanges[ticker] = roundToTenth((nextPrice - previousPrice) / previousPrice * 100);
     });
 
-    elements.marketStatus.textContent = '분기 마감: ' + state.companyName +
-      '의 주가가 기업 가치 변화에 따라 갱신되었습니다.';
+    elements.marketStatus.textContent = '이번 분기 결과가 ' + state.companyName + ' 주가에 반영됐어요.';
     elements.marketStatus.dataset.tone = 'normal';
   }
 
   function designProductModel(event) {
     event.preventDefault();
+    if (state.isGameOver) return;
     const form = elements.productForm;
     const name = elements.productNameInput.value.trim();
     const type = elements.productTypeInput.value;
     const focus = elements.productFocusInput.value;
-    elements.productNameInput.setCustomValidity(name ? '' : '모델 이름을 입력해 주세요.');
+    elements.productNameInput.setCustomValidity(name ? '' : '제품 이름을 입력해 주세요.');
     if (!form.reportValidity()) return;
 
     if (state.products.length >= 100) {
-      elements.productStatus.textContent = '모델 기록이 가득 찼습니다. 기록을 보관한 뒤 새 회사를 시작해 주세요.';
+      elements.productStatus.textContent = '제품 기록 공간이 꽉 찼습니다. 기록을 보관한 뒤 새 회사를 시작해 주세요.';
       elements.productStatus.dataset.tone = 'warning';
       return;
     }
@@ -2317,7 +2416,7 @@ a:focus-visible {
     const productType = productTypes[type];
     const productFocus = productFocuses[focus];
     if (!productType || !productFocus) {
-      elements.productStatus.textContent = '제품 종류나 설계 방향을 확인한 뒤 다시 선택해 주세요.';
+      elements.productStatus.textContent = '제품 종류와 개발 방향을 확인해 주세요.';
       elements.productStatus.dataset.tone = 'warning';
       return;
     }
@@ -2325,19 +2424,32 @@ a:focus-visible {
     const decisionQuarter = formatQuarter(state.turn);
     const previousValuation = state.valuation;
     const cashFlow = operatingFlow();
-    const developmentCost = roundToTenth(productType.cost + Math.min(state.productSerial, 5) * 0.05);
+    const developmentCost = productDevelopmentCost(productType);
     if (state.cash + cashFlow < developmentCost) {
-      elements.productStatus.textContent = '개발비가 부족합니다. 현금 흐름을 회복하거나 더 저렴한 모델을 선택해 주세요.';
+      elements.productStatus.textContent = '개발비가 부족합니다. 현금을 더 모으거나 비용이 적은 제품을 골라주세요.';
       elements.productStatus.dataset.tone = 'warning';
       return;
     }
-    const valuationGrowth = 0.35 + (averageDivisionStrength() - 50) * 0.018 + (state.trust < 35 ? -0.4 : 0.2);
+    const valuationGrowth = quarterlyValuationGrowth();
+    const productValue = strongerOutcome(productType.value);
+    const focusEffects = {
+      valuation: strongerOutcome(productFocus.valuation),
+      trust: strongerScoreOutcome(productFocus.trust),
+      morale: strongerScoreOutcome(productFocus.morale),
+      division: strongerScoreOutcome(productFocus.division)
+    };
+    const previousTrust = state.trust;
+    const previousMorale = state.morale;
+    const previousDivisionStrength = state.divisions[productType.division];
     state.cash = roundToTenth(state.cash + cashFlow - developmentCost);
-    state.valuation = Math.max(1, roundToTenth(state.valuation + valuationGrowth + productType.value + productFocus.valuation));
+    state.valuation = Math.max(0, roundToTenth(state.valuation + valuationGrowth + productValue + focusEffects.valuation));
     state.issuerChange = roundToTenth((state.valuation - previousValuation) / previousValuation * 100);
-    state.trust = clampScore(state.trust + productFocus.trust);
-    state.morale = clampScore(state.morale + productFocus.morale);
-    state.divisions[productType.division] = clampScore(state.divisions[productType.division] + productFocus.division);
+    state.trust = clampScore(state.trust + focusEffects.trust);
+    state.morale = clampScore(state.morale + focusEffects.morale);
+    state.divisions[productType.division] = clampScore(state.divisions[productType.division] + focusEffects.division);
+    focusEffects.trust = state.trust - previousTrust;
+    focusEffects.morale = state.morale - previousMorale;
+    focusEffects.division = state.divisions[productType.division] - previousDivisionStrength;
     state.products.push({
       name: name,
       type: type,
@@ -2345,23 +2457,26 @@ a:focus-visible {
       quarter: decisionQuarter,
       spec: productFocus.spec,
       cost: developmentCost,
-      valuation: productType.value + productFocus.valuation
+      valuation: productValue + focusEffects.valuation
     });
     state.productSerial += 1;
     updateMarketPrices({ division: productType.division });
     state.history.push(state.valuation);
     state.turn += 1;
+    updateGameOverState();
 
-    const result = name + ' 설계 착수 · 개발비 ' + formatMoney(developmentCost) +
-      ' · 기업 가치 ' + formatSignedMoney(roundToTenth(valuationGrowth + productType.value + productFocus.valuation)) +
-      ' · ' + divisionNames[productType.division] + ' 실행력 ' + formatSignedScore(productFocus.division);
-    state.lastResult = decisionQuarter + ' 신제품 설계 반영 — ' + result;
+    const result = name + ' 개발을 시작했어요. 개발비 ' + formatMoney(developmentCost) +
+      ' · 회사 가치 ' + formatSignedMoney(roundToTenth(valuationGrowth + productValue + focusEffects.valuation)) +
+      ' · 고객 신뢰 ' + formatSignedScore(focusEffects.trust) +
+      ' · 팀 사기 ' + formatSignedScore(focusEffects.morale) +
+      ' · ' + divisionNames[productType.division] + ' 역량 ' + formatSignedScore(focusEffects.division);
+    state.lastResult = decisionQuarter + ' 결과: ' + result;
     state.log.unshift({
       quarter: decisionQuarter,
-      event: '신제품 모델 설계',
+      event: '신제품 개발',
       choice: name + ' (' + productType.name + ')',
-      result: '개발비 ' + formatMoney(developmentCost) + ', 신뢰 ' + formatSignedScore(productFocus.trust) +
-        ', 직원 사기 ' + formatSignedScore(productFocus.morale)
+      result: '개발비 ' + formatMoney(developmentCost) + ', 고객 신뢰 ' + formatSignedScore(focusEffects.trust) +
+        ', 팀 사기 ' + formatSignedScore(focusEffects.morale)
     });
     state.log = state.log.slice(0, 8);
     state.history = state.history.slice(-36);
@@ -2387,10 +2502,22 @@ a:focus-visible {
     elements.moraleBar.style.setProperty('--fill', String(state.morale / 100));
     elements.trustTrack.setAttribute('aria-valuenow', String(state.trust));
     elements.moraleTrack.setAttribute('aria-valuenow', String(state.morale));
-    elements.sectorLabel.textContent = '시장 신호 · ' + eventData.sector;
+    elements.sectorLabel.textContent = '이번 분기 · ' + eventData.sector;
     elements.decisionTitle.textContent = eventData.title;
     elements.decisionDescription.textContent = eventData.description;
-    elements.decisionResult.textContent = state.lastResult || '첫 결정을 내리면 회사의 변화가 여기에 기록됩니다.';
+    elements.decisionResult.textContent = state.lastResult || '첫 결정을 내리면 결과를 여기에 남깁니다.';
+    elements.decisionOptions.hidden = state.isGameOver;
+    elements.gameOverPanel.hidden = !state.isGameOver;
+    elements.gameOverReason.textContent = state.failureReason;
+    elements.productForm.querySelectorAll('input, select, button').forEach(function (control) {
+      control.disabled = state.isGameOver;
+    });
+    if (state.isGameOver) {
+      elements.decisionTitle.textContent = '회사가 문을 닫았습니다';
+      elements.decisionDescription.textContent = '이번 선택으로 더는 회사를 운영할 수 없게 됐습니다.';
+      elements.decisionResult.textContent = '최종 기록은 아래에 남아 있습니다.';
+      elements.productStatus.textContent = '회사 운영이 종료되어 새 제품을 개발할 수 없습니다.';
+    }
     renderChoices(eventData);
     renderDivisions();
     renderTrajectory();
@@ -2414,37 +2541,52 @@ a:focus-visible {
   }
 
   function commitDecision(optionIndex) {
+    if (state.isGameOver) return;
     const eventData = currentEvent();
     const option = eventData.options[optionIndex];
     if (!option) return;
 
     const decisionQuarter = formatQuarter(state.turn);
-    const averageStrength = averageDivisionStrength();
     const cashFlow = operatingFlow();
     const previousValuation = state.valuation;
-    const valuationGrowth = 0.35 + (averageStrength - 50) * 0.018 + (state.trust < 35 ? -0.4 : 0.2);
-    const effects = option.effects;
+    const valuationGrowth = quarterlyValuationGrowth();
+    const effects = {
+      cash: strongerOutcome(option.effects.cash),
+      valuation: strongerOutcome(option.effects.valuation),
+      trust: strongerScoreOutcome(option.effects.trust),
+      morale: strongerScoreOutcome(option.effects.morale),
+      division: strongerScoreOutcome(option.effects.division)
+    };
 
+    const previousTrust = state.trust;
+    const previousMorale = state.morale;
+    const previousDivisionStrength = state.divisions[eventData.division];
     state.cash = roundToTenth(state.cash + cashFlow + effects.cash);
-    state.valuation = Math.max(1, roundToTenth(state.valuation + valuationGrowth + effects.valuation));
+    state.valuation = Math.max(0, roundToTenth(state.valuation + valuationGrowth + effects.valuation));
     state.issuerChange = roundToTenth((state.valuation - previousValuation) / previousValuation * 100);
     state.trust = clampScore(state.trust + effects.trust);
     state.morale = clampScore(state.morale + effects.morale);
     state.divisions[eventData.division] = clampScore(state.divisions[eventData.division] + effects.division);
+    effects.trust = state.trust - previousTrust;
+    effects.morale = state.morale - previousMorale;
+    effects.division = state.divisions[eventData.division] - previousDivisionStrength;
     updateMarketPrices(eventData);
     state.history.push(state.valuation);
     state.turn += 1;
+    updateGameOverState();
 
     const result = '현금 ' + formatSignedMoney(roundToTenth(cashFlow + effects.cash)) +
-      ' · 기업 가치 ' + formatSignedMoney(roundToTenth(valuationGrowth + effects.valuation)) +
-      ' · ' + divisionNames[eventData.division] + ' 실행력 ' + formatSignedScore(effects.division);
-    state.lastResult = decisionQuarter + ' 결정 반영 — ' + result;
+      ' · 회사 가치 ' + formatSignedMoney(roundToTenth(valuationGrowth + effects.valuation)) +
+      ' · 고객 신뢰 ' + formatSignedScore(effects.trust) +
+      ' · 팀 사기 ' + formatSignedScore(effects.morale) +
+      ' · ' + divisionNames[eventData.division] + ' 역량 ' + formatSignedScore(effects.division);
+    state.lastResult = decisionQuarter + ' 결과: ' + result;
     state.log.unshift({
       quarter: decisionQuarter,
       event: eventData.sector + ' 브리핑',
       choice: option.title,
-      result: '현금 ' + formatSignedMoney(roundToTenth(cashFlow + effects.cash)) + ', 신뢰 ' +
-        formatSignedScore(effects.trust) + ', 직원 사기 ' + formatSignedScore(effects.morale)
+      result: '현금 ' + formatSignedMoney(roundToTenth(cashFlow + effects.cash)) + ', 고객 신뢰 ' +
+        formatSignedScore(effects.trust) + ', 팀 사기 ' + formatSignedScore(effects.morale)
     });
     state.log = state.log.slice(0, 8);
     state.history = state.history.slice(-36);
@@ -2467,7 +2609,7 @@ a:focus-visible {
     state.ceoName = ceoName;
     state.ticker = ticker;
     renderProfile();
-    elements.marketStatus.textContent = '회사 프로필을 저장했습니다. 회사 이름과 종목 코드가 자사 주식 정보에 반영됩니다.';
+    elements.marketStatus.textContent = '회사 이름과 종목 코드를 저장했어요.';
     elements.marketStatus.dataset.tone = 'normal';
     saveState();
   });
@@ -2481,6 +2623,15 @@ a:focus-visible {
     commitDecision(Number(button.dataset.optionIndex));
   });
 
+  elements.restartGameButton.addEventListener('click', function () {
+    state = makeInitialState();
+    populateProfileForm();
+    elements.productStatus.textContent = '개발비는 회사 현금에서 빠져나갑니다. 출시 방향에 따라 팀과 회사 가치도 달라집니다.';
+    elements.productStatus.dataset.tone = 'normal';
+    render();
+    if (saveState()) elements.saveStatus.textContent = '새 회사를 만들었습니다. 첫 분기부터 시작해 보세요.';
+  });
+
   document.getElementById('saveButton').addEventListener('click', function () {
     if (saveState()) {
       elements.saveStatus.textContent = '현재 회사 상태를 이 기기에 저장했습니다.';
@@ -2488,18 +2639,20 @@ a:focus-visible {
   });
 
   document.getElementById('resetButton').addEventListener('click', function () {
-    const confirmed = window.confirm('현재 회사 기록을 지우고 새 회사로 시작할까요?');
+    const confirmed = window.confirm('지금까지의 회사 기록을 지우고 새로 시작할까요?');
     if (!confirmed) return;
     state = makeInitialState();
     populateProfileForm();
-    elements.marketStatus.textContent = '분기 결정을 내리거나 신제품을 설계하면 자사 모의 주가가 갱신됩니다.';
+    elements.marketStatus.textContent = '회사가 성장하면 주가도 함께 움직입니다.';
     elements.marketStatus.dataset.tone = 'normal';
+    elements.productStatus.textContent = '개발비는 회사 현금에서 빠져나갑니다. 출시 방향에 따라 팀과 회사 가치도 달라집니다.';
+    elements.productStatus.dataset.tone = 'normal';
     render();
-    if (saveState()) elements.saveStatus.textContent = '새 회사가 준비되었습니다. 첫 분기부터 시작하세요.';
+    if (saveState()) elements.saveStatus.textContent = '새 회사를 만들었습니다. 첫 분기부터 시작해 보세요.';
   });
 
   document.addEventListener('keydown', function (event) {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    if (state.isGameOver || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
     if (event.target instanceof HTMLElement && (event.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName))) return;
     if (!/^[1-3]$/.test(event.key)) return;
     commitDecision(Number(event.key) - 1);
@@ -2508,8 +2661,10 @@ a:focus-visible {
   populateProfileForm();
   render();
   if (!elements.saveStatus.textContent.includes('저장 자료') && !elements.saveStatus.textContent.includes('저장 공간')) {
-    elements.saveStatus.textContent = state.turn > 0 ? '이 기기에 저장된 회사를 불러왔습니다.' : '첫 결정부터 자동으로 저장됩니다.';
+    elements.saveStatus.textContent = state.turn > 0 ? '저장된 회사를 불러왔어요.' : '첫 결정부터 자동으로 저장됩니다.';
   }
 })();
-</script></body>
+
+</script>
+</body>
 </html>
