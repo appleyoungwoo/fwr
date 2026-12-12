@@ -842,6 +842,72 @@ a:focus-visible {
   outline-offset: 1px;
 }
 
+.product-brief {
+  margin: 10px 0 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+
+.product-brief h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.product-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px 14px;
+  margin: 0;
+}
+
+.product-brief-grid > div {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+.product-brief-grid dt {
+  margin-bottom: 4px;
+  color: var(--cyan-soft);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.product-brief-grid dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.product-brief-market dd {
+  color: var(--yellow-soft);
+  font-weight: 700;
+}
+
+.product-brief-market p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.product-focus-summary {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.product-data-note {
+  margin: 4px 0 0;
+  color: var(--quiet);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
 .product-submit {
   min-height: 44px;
   border: 1px solid var(--cyan);
@@ -929,6 +995,12 @@ a:focus-visible {
   color: var(--quiet);
 }
 
+.product-reaction {
+  color: var(--yellow-soft);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
 .product-cost {
   color: var(--yellow-soft);
   white-space: nowrap;
@@ -950,6 +1022,10 @@ a:focus-visible {
 @media (max-width: 1080px) {
   .product-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-brief-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1231,6 +1307,10 @@ a:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .product-brief-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .product-submit {
     min-height: 46px;
   }
@@ -1486,7 +1566,7 @@ a:focus-visible {
           </div>
           <span class="panel-code" id="productCount">0개 모델</span>
         </div>
-        <p class="product-intro">차, 로봇, 배터리, 위성 중 하나를 골라 이름과 개발 방향을 정해보세요.</p>
+        <p class="product-intro">제품 이름과 설계 방향을 정하면 고객층, 핵심 기술, 개발 병목, 가상 출시 반응을 확인할 수 있습니다.</p>
         <form class="product-form" id="productForm">
           <label>제품 이름
             <input id="productNameInput" name="productName" type="text" maxlength="32" placeholder="예: NOVA Trail" required>
@@ -1501,6 +1581,13 @@ a:focus-visible {
               <option value="ai_computer">AI 컴퓨터</option>
               <option value="communications_satellite">통신 위성</option>
               <option value="community_device">커뮤니티 단말기</option>
+              <option value="electric_pickup">전기 픽업</option>
+              <option value="home_energy_storage">가정용 에너지 저장 장치</option>
+              <option value="humanoid_robot">휴머노이드 로봇</option>
+              <option value="ai_assistant">업무용 AI 도우미</option>
+              <option value="reusable_launcher">재사용 발사체</option>
+              <option value="earth_observation_satellite">지구 관측 위성</option>
+              <option value="mesh_terminal">메시 통신 단말기</option>
             </select>
           </label>
           <label>설계 방향
@@ -1514,8 +1601,44 @@ a:focus-visible {
           </label>
           <button class="product-submit" type="submit">개발 시작 · 다음 분기</button>
         </form>
+        <section class="product-brief" aria-labelledby="productBriefTitle">
+          <h3 id="productBriefTitle">선택한 모델 계획</h3>
+          <dl class="product-brief-grid">
+            <div>
+              <dt>주요 고객</dt>
+              <dd id="productAudience"></dd>
+            </div>
+            <div>
+              <dt>핵심 기술</dt>
+              <dd id="productTechnology"></dd>
+            </div>
+            <div>
+              <dt>개발 순서</dt>
+              <dd id="productDevelopmentPlan"></dd>
+            </div>
+            <div>
+              <dt>개발 병목</dt>
+              <dd id="productBottleneck"></dd>
+            </div>
+            <div>
+              <dt>설계 약속</dt>
+              <dd id="productPromise"></dd>
+            </div>
+            <div>
+              <dt>감수할 점</dt>
+              <dd id="productTradeoff"></dd>
+            </div>
+            <div class="product-brief-market">
+              <dt>가상 출시 반응</dt>
+              <dd id="productMarketScore" aria-live="polite"></dd>
+              <p id="productMarketFeedback"></p>
+            </div>
+          </dl>
+          <p class="product-focus-summary" id="productFocusSummary"></p>
+          <p class="product-data-note">제품 사양과 출시 반응은 게임 안에서 계산한 가상 기획 정보입니다.</p>
+        </section>
         <p class="product-estimate" id="productEstimate" aria-live="polite">예상 개발비를 계산하는 중입니다.</p>
-        <p class="product-status" id="productStatus" role="status" aria-live="polite">개발비는 회사 현금에서 빠져나갑니다. 출시 방향에 따라 팀과 회사 가치도 달라집니다.</p>
+        <p class="product-status" id="productStatus" role="status" aria-live="polite">개발비와 회사 수치는 설계 선택에 따라 바뀝니다. 출시 반응은 팀 역량과 고객 신뢰를 반영한 가상 지표입니다.</p>
         <ul class="product-list" id="productList" aria-label="설계한 제품 모델">
           <li class="empty-products">아직 만든 제품이 없습니다.</li>
         </ul>
@@ -1574,21 +1697,28 @@ a:focus-visible {
   ];
 
   const productTypes = {
-    electric_sedan: { name: '전기 세단', division: 'mobility', cost: 0.45, value: 0.8 },
-    electric_suv: { name: '전기 SUV', division: 'mobility', cost: 0.6, value: 0.95 },
-    electric_van: { name: '전기 밴', division: 'mobility', cost: 0.5, value: 0.85 },
-    energy_storage: { name: '에너지 저장 장치', division: 'mobility', cost: 0.55, value: 0.9 },
-    industrial_robot: { name: '산업용 로봇', division: 'intelligence', cost: 0.45, value: 0.75 },
-    ai_computer: { name: 'AI 컴퓨터', division: 'intelligence', cost: 0.4, value: 0.8 },
-    communications_satellite: { name: '통신 위성', division: 'orbital', cost: 0.7, value: 0.9 },
-    community_device: { name: '커뮤니티 단말기', division: 'signal', cost: 0.35, value: 0.65 }
+    electric_sedan: { name: '전기 세단', division: 'mobility', cost: 0.45, value: 0.8, audience: '도심 출퇴근 고객', technology: '저상 배터리 팩 · 열관리 시스템', developmentPlan: '차체 목업 → 저온 주행 시험 → 양산 승인', bottleneck: '겨울철 주행거리와 급속 충전 열 관리' },
+    electric_suv: { name: '전기 SUV', division: 'mobility', cost: 0.6, value: 0.95, audience: '가족·레저 운전자', technology: '배터리 보호 구조 · 실내 공간 패키징', developmentPlan: '충돌 구조 해석 → 배터리 팩 검증 → 하중 시험', bottleneck: '차체 중량이 주행거리와 타이어 비용에 미치는 영향' },
+    electric_van: { name: '전기 밴', division: 'mobility', cost: 0.5, value: 0.85, audience: '도심 배송·소규모 사업자', technology: '모듈식 적재 공간 · 반복 충전 열관리', developmentPlan: '적재 모듈 시험 → 일일 운행 검증 → 정비망 점검', bottleneck: '영업일별 운행 편차와 충전 동선' },
+    energy_storage: { name: '에너지 저장 장치', division: 'mobility', cost: 0.55, value: 0.9, audience: '공장·지역 전력 운영자', technology: '배터리 랙 · BMS · 열 감지', developmentPlan: '셀 편차 검사 → 열 확산 시험 → 계통 연동', bottleneck: '셀 편차 관리와 현장 화재 대응 절차' },
+    industrial_robot: { name: '산업용 로봇', division: 'intelligence', cost: 0.45, value: 0.75, audience: '물류센터·조립 라인 운영자', technology: '힘 제한 구동기 · 비전 센서 · 안전 정지', developmentPlan: '가상 동선 검증 → 작업자 안전 시험 → 교대 운영', bottleneck: '현장마다 다른 작업 동선과 안전 기준' },
+    ai_computer: { name: 'AI 컴퓨터', division: 'intelligence', cost: 0.4, value: 0.8, audience: 'AI 개발팀·전문가', technology: '병렬 연산 가속기 · 냉각·전력 설계', developmentPlan: '연산 부하 시험 → 열 설계 검증 → 개발 도구 호환', bottleneck: '전력 밀도와 장시간 부하 시 발열' },
+    communications_satellite: { name: '통신 위성', division: 'orbital', cost: 0.7, value: 0.9, audience: '통신 사각지대의 기업·공공기관', technology: '위성 간 링크 · 지상국 핸드오버', developmentPlan: '통신 모듈 시험 → 지상국 연동 → 궤도 운용 검증', bottleneck: '발사 일정과 궤도 운용 비용' },
+    community_device: { name: '커뮤니티 단말기', division: 'signal', cost: 0.35, value: 0.65, audience: '지역·현장 커뮤니티 사용자', technology: '저전력 통신 · 오프라인 동기화', developmentPlan: '접속 환경 시험 → 동기화 검증 → 지역 시범 운영', bottleneck: '접속 기기가 늘 때의 운영비와 연결 품질' },
+    electric_pickup: { name: '전기 픽업', division: 'mobility', cost: 0.65, value: 1.0, audience: '현장 작업자·레저 사용자', technology: '양방향 전력 공급 · 하중 감지', developmentPlan: '적재 시험 → 견인 검증 → 현장 충전 시험', bottleneck: '적재 중량에 따른 주행거리 편차' },
+    home_energy_storage: { name: '가정용 에너지 저장 장치', division: 'mobility', cost: 0.45, value: 0.75, audience: '태양광 설치 가정·소상공인', technology: '가정용 ESS · 정전 시 전환', developmentPlan: '설치 시제품 → 정전 전환 시험 → 전력 연동 검증', bottleneck: '설치비와 지역별 전력 연동 기준' },
+    humanoid_robot: { name: '휴머노이드 로봇', division: 'intelligence', cost: 0.75, value: 1.05, audience: '창고·검사 등 반복 작업 현장', technology: '힘 제한 구동기 · 촉각 센서 · 원격 정지', developmentPlan: '모의 작업 → 사람 동선 안전 시험 → 제한 현장 투입', bottleneck: '사람과 함께 일하는 공간의 실패 안전성' },
+    ai_assistant: { name: '업무용 AI 도우미', division: 'intelligence', cost: 0.4, value: 0.8, audience: '고객지원·사내 지식 검색팀', technology: '검색 증강 · 권한별 접근 · 응답 검증', developmentPlan: '내부 문서 시험 → 권한 점검 → 제한 사용자 공개', bottleneck: '잘못된 답변 통제와 민감 데이터 분리' },
+    reusable_launcher: { name: '재사용 발사체', division: 'orbital', cost: 0.9, value: 1.1, audience: '소형 위성·연구 화물 운영자', technology: '엔진 재점화 · 착륙 유도 · 비행 후 점검', developmentPlan: '엔진 연소 시험 → 회수 시험 → 재비행 점검', bottleneck: '회수 뒤 부품 검사와 발사 간격' },
+    earth_observation_satellite: { name: '지구 관측 위성', division: 'orbital', cost: 0.75, value: 0.9, audience: '농업·물류·재난 대응 조직', technology: '광학 관측 · 궤도 계획 · 지상 처리', developmentPlan: '센서 보정 → 관측 궤도 시험 → 데이터 전달 검증', bottleneck: '구름·관측 각도에 따른 데이터 공백' },
+    mesh_terminal: { name: '메시 통신 단말기', division: 'signal', cost: 0.4, value: 0.7, audience: '재난 대응·원격 현장팀', technology: '다중 경로 연결 · 저전력 메시 네트워크', developmentPlan: '단말 배치 시험 → 음영 구역 연결 → 장시간 운용', bottleneck: '단말기 배치·전력 소모와 네트워크 음영' }
   };
   const productFocuses = {
-    efficiency: { name: '효율과 주행거리', spec: '저전력 설계 · 긴 사용 시간', valuation: 0.65, trust: 1, morale: 1, division: 4 },
-    safety: { name: '안전과 신뢰성', spec: '다중 안전 장치 · 검증 우선', valuation: 0.5, trust: 4, morale: 2, division: 3 },
-    affordability: { name: '가격 경쟁력', spec: '부품 공용화 · 유지비 절감', valuation: 0.7, trust: 2, morale: 1, division: 4 },
-    performance: { name: '성능과 속도', spec: '고성능 구동 · 빠른 반응', valuation: 1.0, trust: -1, morale: 0, division: 5 },
-    sustainability: { name: '지속 가능성', spec: '재활용 소재 · 전력 효율 개선', valuation: 0.75, trust: 3, morale: 2, division: 3 }
+    efficiency: { name: '효율과 주행거리', spec: '저전력 설계 · 긴 사용 시간', promise: '사용 시간과 운영 효율을 높입니다.', tradeoff: '최고 성능보다 전력·자원 소비를 먼저 줄입니다.', costModifier: 0, valuation: 0.65, trust: 1, morale: 1, division: 4 },
+    safety: { name: '안전과 신뢰성', spec: '다중 안전 장치 · 검증 우선', promise: '고장과 사고 위험을 먼저 낮춥니다.', tradeoff: '시험 기간과 검증 비용이 늘어날 수 있습니다.', costModifier: 0.1, valuation: 0.5, trust: 4, morale: 2, division: 3 },
+    affordability: { name: '가격 경쟁력', spec: '부품 공용화 · 유지비 절감', promise: '구매와 운영의 문턱을 낮춥니다.', tradeoff: '특수 소재와 최고 사양을 줄이고 공용 부품을 늘립니다.', costModifier: -0.1, valuation: 0.7, trust: 2, morale: 1, division: 4 },
+    performance: { name: '성능과 속도', spec: '고성능 구동 · 빠른 반응', promise: '처리 능력과 응답 속도를 끌어올립니다.', tradeoff: '전력·열·보증 비용이 커질 수 있습니다.', costModifier: 0.15, valuation: 1.0, trust: -1, morale: 0, division: 5 },
+    sustainability: { name: '지속 가능성', spec: '재활용 소재 · 전력 효율 개선', promise: '재사용·재활용과 전력 효율을 높입니다.', tradeoff: '공급망 검증과 회수 체계에 시간이 듭니다.', costModifier: 0.1, valuation: 0.75, trust: 3, morale: 2, division: 3 }
   };
 
   const eventDeck = [
@@ -1920,6 +2050,15 @@ a:focus-visible {
     productNameInput: document.getElementById('productNameInput'),
     productTypeInput: document.getElementById('productTypeInput'),
     productFocusInput: document.getElementById('productFocusInput'),
+    productAudience: document.getElementById('productAudience'),
+    productTechnology: document.getElementById('productTechnology'),
+    productDevelopmentPlan: document.getElementById('productDevelopmentPlan'),
+    productBottleneck: document.getElementById('productBottleneck'),
+    productPromise: document.getElementById('productPromise'),
+    productTradeoff: document.getElementById('productTradeoff'),
+    productMarketScore: document.getElementById('productMarketScore'),
+    productMarketFeedback: document.getElementById('productMarketFeedback'),
+    productFocusSummary: document.getElementById('productFocusSummary'),
     productEstimate: document.getElementById('productEstimate'),
     productStatus: document.getElementById('productStatus'),
     productList: document.getElementById('productList'),
@@ -1971,11 +2110,43 @@ a:focus-visible {
 
   function renderProductEstimate() {
     const productType = productTypes[elements.productTypeInput.value];
-    if (!productType) return;
-    const cost = productDevelopmentCost(productType);
+    const productFocus = productFocuses[elements.productFocusInput.value];
+    if (!productType || !productFocus) return;
+    const cost = productDevelopmentCost(productType, productFocus);
     const resultingCash = roundToTenth(state.cash + operatingFlow() - cost);
     elements.productEstimate.textContent = '예상 개발비 ' + formatMoney(cost) +
       ' · 분기 운영 현금흐름 반영 후 가용 현금 ' + formatMoney(resultingCash);
+  }
+
+  function productMarketSignal(productType, productFocus, companyState) {
+    const divisionStrength = companyState.divisions[productType.division];
+    const score = clampScore(Math.round(
+      20 + divisionStrength * 0.42 + companyState.trust * 0.3 +
+      productFocus.trust * 0.8 + productFocus.division * 0.4
+    ));
+    if (score >= 78) {
+      return { score: score, label: '강한 초기 반응', feedback: '시범 주문과 추가 문의가 계획을 웃돌아 생산량을 점검하고 있어요.' };
+    }
+    if (score >= 60) {
+      return { score: score, label: '관심은 있으나 조건 검토', feedback: '고객 관심은 보이지만 가격과 설치 조건을 더 확인하고 있어요.' };
+    }
+    return { score: score, label: '초기 검증 필요', feedback: '첫 반응이 약해 기능 우선순위와 출시 범위를 다시 살펴봐야 해요.' };
+  }
+
+  function renderProductBrief() {
+    const productType = productTypes[elements.productTypeInput.value];
+    const productFocus = productFocuses[elements.productFocusInput.value];
+    if (!productType || !productFocus) return;
+    const marketSignal = productMarketSignal(productType, productFocus, state);
+    elements.productAudience.textContent = productType.audience;
+    elements.productTechnology.textContent = productType.technology;
+    elements.productDevelopmentPlan.textContent = productType.developmentPlan;
+    elements.productBottleneck.textContent = productType.bottleneck;
+    elements.productPromise.textContent = productFocus.promise;
+    elements.productTradeoff.textContent = productFocus.tradeoff;
+    elements.productMarketScore.textContent = marketSignal.score + ' / 100 · ' + marketSignal.label;
+    elements.productMarketFeedback.textContent = marketSignal.feedback;
+    elements.productFocusSummary.textContent = productFocus.name + ' · ' + productFocus.spec;
   }
 
   function renderProducts() {
@@ -1988,14 +2159,24 @@ a:focus-visible {
     }
 
     state.products.slice().reverse().forEach(function (product) {
+      const productType = productTypes[product.type];
+      const productFocus = productFocuses[product.focus];
       const item = document.createElement('li');
       item.className = 'product-row';
       appendText(item, 'span', 'product-quarter', product.quarter);
       const details = document.createElement('span');
       details.className = 'product-details';
       appendText(details, 'strong', '', product.name);
-      appendText(details, 'span', '', productTypes[product.type].name + ' · ' + productFocuses[product.focus].name);
-      appendText(details, 'small', '', product.spec);
+      appendText(details, 'span', '', productType.name + ' · ' + productFocus.name);
+      appendText(details, 'small', '', '주요 고객 · ' + (product.audience || productType.audience));
+      appendText(details, 'small', '', '핵심 기술 · ' + (product.technology || productType.technology));
+      appendText(details, 'small', '', '개발 순서 · ' + (product.developmentPlan || productType.developmentPlan));
+      appendText(details, 'small', '', '주요 병목 · ' + (product.bottleneck || productType.bottleneck));
+      appendText(details, 'small', '', product.spec + ' · ' + (product.focusTradeoff || productFocus.tradeoff));
+      if (Number.isFinite(product.marketFit)) {
+        appendText(details, 'span', 'product-reaction',
+          '가상 출시 반응 ' + product.marketFit + ' / 100 · ' + product.marketFeedback);
+      }
       item.appendChild(details);
       appendText(item, 'strong', 'product-cost', '개발 ' + formatMoney(product.cost));
       elements.productList.appendChild(item);
@@ -2050,7 +2231,14 @@ a:focus-visible {
             Object.prototype.hasOwnProperty.call(productTypes, product.type) &&
             Object.prototype.hasOwnProperty.call(productFocuses, product.focus) &&
             typeof product.quarter === 'string' && typeof product.spec === 'string' &&
-            Number.isFinite(product.cost) && Number.isFinite(product.valuation);
+            Number.isFinite(product.cost) && Number.isFinite(product.valuation) &&
+            (product.marketFit === undefined || (Number.isFinite(product.marketFit) && product.marketFit >= 0 && product.marketFit <= 100)) &&
+            (product.marketFeedback === undefined || typeof product.marketFeedback === 'string') &&
+            (product.audience === undefined || typeof product.audience === 'string') &&
+            (product.technology === undefined || typeof product.technology === 'string') &&
+            (product.developmentPlan === undefined || typeof product.developmentPlan === 'string') &&
+            (product.bottleneck === undefined || typeof product.bottleneck === 'string') &&
+            (product.focusTradeoff === undefined || typeof product.focusTradeoff === 'string');
         })
       )) &&
       (value.productSerial === undefined || (Number.isInteger(value.productSerial) && value.productSerial >= 0))
@@ -2187,8 +2375,8 @@ a:focus-visible {
     return 0.15 + strengthGrowth + trustGrowth + moraleGrowth;
   }
 
-  function productDevelopmentCost(productType) {
-    const baseCost = productType.cost + Math.min(state.productSerial, 5) * 0.05;
+  function productDevelopmentCost(productType, productFocus) {
+    const baseCost = productType.cost + productFocus.costModifier + Math.min(state.productSerial, 5) * 0.05;
     return roundToTenth(baseCost * DEVELOPMENT_COST_MULTIPLIER);
   }
 
@@ -2424,7 +2612,7 @@ a:focus-visible {
     const decisionQuarter = formatQuarter(state.turn);
     const previousValuation = state.valuation;
     const cashFlow = operatingFlow();
-    const developmentCost = productDevelopmentCost(productType);
+    const developmentCost = productDevelopmentCost(productType, productFocus);
     if (state.cash + cashFlow < developmentCost) {
       elements.productStatus.textContent = '개발비가 부족합니다. 현금을 더 모으거나 비용이 적은 제품을 골라주세요.';
       elements.productStatus.dataset.tone = 'warning';
@@ -2447,6 +2635,7 @@ a:focus-visible {
     state.trust = clampScore(state.trust + focusEffects.trust);
     state.morale = clampScore(state.morale + focusEffects.morale);
     state.divisions[productType.division] = clampScore(state.divisions[productType.division] + focusEffects.division);
+    const marketSignal = productMarketSignal(productType, productFocus, state);
     focusEffects.trust = state.trust - previousTrust;
     focusEffects.morale = state.morale - previousMorale;
     focusEffects.division = state.divisions[productType.division] - previousDivisionStrength;
@@ -2457,7 +2646,14 @@ a:focus-visible {
       quarter: decisionQuarter,
       spec: productFocus.spec,
       cost: developmentCost,
-      valuation: productValue + focusEffects.valuation
+      valuation: productValue + focusEffects.valuation,
+      audience: productType.audience,
+      technology: productType.technology,
+      developmentPlan: productType.developmentPlan,
+      bottleneck: productType.bottleneck,
+      focusTradeoff: productFocus.tradeoff,
+      marketFit: marketSignal.score,
+      marketFeedback: marketSignal.feedback
     });
     state.productSerial += 1;
     updateMarketPrices({ division: productType.division });
@@ -2469,7 +2665,8 @@ a:focus-visible {
       ' · 회사 가치 ' + formatSignedMoney(roundToTenth(valuationGrowth + productValue + focusEffects.valuation)) +
       ' · 고객 신뢰 ' + formatSignedScore(focusEffects.trust) +
       ' · 팀 사기 ' + formatSignedScore(focusEffects.morale) +
-      ' · ' + divisionNames[productType.division] + ' 역량 ' + formatSignedScore(focusEffects.division);
+      ' · ' + divisionNames[productType.division] + ' 역량 ' + formatSignedScore(focusEffects.division) +
+      ' · 가상 출시 반응 ' + marketSignal.score + ' / 100';
     state.lastResult = decisionQuarter + ' 결과: ' + result;
     state.log.unshift({
       quarter: decisionQuarter,
@@ -2524,6 +2721,7 @@ a:focus-visible {
     renderLog();
     renderMilestones();
     renderProducts();
+    renderProductBrief();
     renderProductEstimate();
     renderHealthSignal();
   }
@@ -2615,7 +2813,14 @@ a:focus-visible {
   });
 
   elements.productForm.addEventListener('submit', designProductModel);
-  elements.productTypeInput.addEventListener('change', renderProductEstimate);
+  elements.productTypeInput.addEventListener('change', function () {
+    renderProductBrief();
+    renderProductEstimate();
+  });
+  elements.productFocusInput.addEventListener('change', function () {
+    renderProductBrief();
+    renderProductEstimate();
+  });
 
   document.getElementById('decisionOptions').addEventListener('click', function (event) {
     const button = event.target.closest('button[data-option-index]');
@@ -2626,7 +2831,7 @@ a:focus-visible {
   elements.restartGameButton.addEventListener('click', function () {
     state = makeInitialState();
     populateProfileForm();
-    elements.productStatus.textContent = '개발비는 회사 현금에서 빠져나갑니다. 출시 방향에 따라 팀과 회사 가치도 달라집니다.';
+    elements.productStatus.textContent = '개발비와 회사 수치는 설계 선택에 따라 바뀝니다. 출시 반응은 팀 역량과 고객 신뢰를 반영한 가상 지표입니다.';
     elements.productStatus.dataset.tone = 'normal';
     render();
     if (saveState()) elements.saveStatus.textContent = '새 회사를 만들었습니다. 첫 분기부터 시작해 보세요.';
@@ -2645,7 +2850,7 @@ a:focus-visible {
     populateProfileForm();
     elements.marketStatus.textContent = '회사가 성장하면 주가도 함께 움직입니다.';
     elements.marketStatus.dataset.tone = 'normal';
-    elements.productStatus.textContent = '개발비는 회사 현금에서 빠져나갑니다. 출시 방향에 따라 팀과 회사 가치도 달라집니다.';
+    elements.productStatus.textContent = '개발비와 회사 수치는 설계 선택에 따라 바뀝니다. 출시 반응은 팀 역량과 고객 신뢰를 반영한 가상 지표입니다.';
     elements.productStatus.dataset.tone = 'normal';
     render();
     if (saveState()) elements.saveStatus.textContent = '새 회사를 만들었습니다. 첫 분기부터 시작해 보세요.';
